@@ -1,0 +1,105 @@
+/* === 全局設定 === */
+body {
+    background-color: #eeefd7;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    font-family: GhostWalkerFree-3;
+}
+
+/* === 頁首 header 區域 === */
+.header-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 10vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ACD59F;
+    color: #1D5130;
+    font-size: 8vh;
+    padding: 0 3vw;
+    z-index: 1000;
+}
+
+/* 保留統一樣式繼承 */
+.title, .events, .mine, .all, .finished, .continuing {
+    font-size: inherit;
+    font-family: inherit;
+}
+
+
+/* 海報容器 */
+.poster-container {
+    position: absolute;
+    height: 57.5vh;
+    left:5vw;
+    top:22vh;
+    width:40vw;
+    justify-content: center;
+    align-items: center;
+}
+
+.poster-container img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+
+/* 詳情容器 */
+.detail-container {
+    position: absolute;
+    color: #1D5130;
+    background-color: #ACD59F;
+    width: 40vw;
+    height: 57.5vh;
+    right: 5vw;
+    top: 22vh;
+    padding: 3vh 3vw;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+
+    font-size: 40px;
+}
+
+/* === Sign in 按鈕樣式 === */
+#sign-in {
+    position: fixed;
+    bottom: 2vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70vw;
+    height: 5vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ACD59F;
+    color: #1D5130;
+    font-family: GhostWalkerFree-3;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* === Footer 區域 === */
+footer {
+    position: fixed;
+    bottom: 1vh;
+    left: 1vw;
+    z-index: 1001;
+}
+
+#return {
+    width: 10vw;
+    height: auto;
+    cursor: pointer;
+}

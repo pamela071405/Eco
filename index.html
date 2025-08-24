@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主页面</title>
+
+    <!-- 样式链接 -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/home.css">
+
+    <!-- 字体链接 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+QLD+Beginner:wght@400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="background-fade-layer"></div>
+    <!-- 导航栏 -->
+    <header>
+        <div class="nav">
+            <ul>
+                <li><a href="Story-main.html">OUR STORY</a></li>
+                <li><a href="Community-main.html">COMMUNITY</a></li>
+                <li><a href="register.html">MY PAGE</a></li>
+                <li><a href="things.html">THINGS YOU CAN DO</a></li>
+                <li><a href="aunt.html">AUDIT PAGE</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 星力值展示 -->
+    <section class="star">
+        <img src="images/main/星力值星星.png" class="star-img">
+        <h1 class="start-num" id="star-count">star: 0</h1>
+        <button id="get-star-btn">完成活动，获取星力值</button>
+    </section>
+
+    <!-- 树阶段展示
+    <section class="light-tree" id="light-tree">
+        <img src="images/tree/stage1.jpg" class="tree-stage tree-1 active">
+        <img src="images/tree/stage2.jpg" class="tree-stage tree-2">
+        <img src="images/tree/stage3.jpg" class="tree-stage tree-3">
+        <img src="images/tree/stage4.jpg" class="tree-stage tree-4">
+        <img src="images/tree/stage5.jpg" class="tree-stage tree-5">
+    </section> -->
+
+
+    <!-- 脚本 -->
+    <script src="./scripts/index.js"></script>
+    <span class="js-cursor-container"></span>
+    <script src="mouse.js"></script>
+</body>
+</html>

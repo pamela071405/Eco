@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>注册</title>
+  <link rel="stylesheet" href="/css/main.css"/>
+  <link rel="stylesheet" href="./css/register.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Edu+QLD+Beginner:wght@400..700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <section class="register">
+    <div class="have_account">
+      <h2>Already have an account?</h2>
+      <button class="login" onclick="window.location.href='log.html';">Log in</button>
+    </div>
+    <div class="information">
+      <form id="registerForm" method="POST">
+        <label for="Username">Username:</label>
+        <input type="text" id="Username" name="Username" required /><br /><br />
+
+        <label for="Email">Email:</label>
+        <input type="email" id="Email" name="Email" required /><br /><br />
+
+        <label for="Password">Password:</label>
+        <input type="password" id="Password" name="Password" required /><br /><br />
+
+        <label for="ConfirmPassword">Confirm Password:</label>
+        <input type="password" id="ConfirmPassword" name="ConfirmPassword" required /><br /><br />
+
+        <button type="submit" class="signup">Sign up</button>
+      </form>
+      <div id="message" style="font-size:18px; text-align:center;"></div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();// 阻止默认提交行为（避免页面跳转）
+      const messageDiv = document.getElementById('message');
+      messageDiv.innerText = '';
+
+      const username = document.getElementById('Username').value.trim();
+      const email = document.getElementById('Email').value.trim();
+      const password = document.getElementById('Password').value;
+      const confirmPassword = document.getElementById('ConfirmPassword').value;
+
+      if (!username || !email || !password || !confirmPassword) {
+        messageDiv.style.color = 'red';
+        messageDiv.innerText = '请填写所有字段';
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        messageDiv.style.color = 'red';
+        messageDiv.innerText = '两次密码不一致！';
+        return;
+      }
+
+      const formData = `Username=${encodeURIComponent(username)}&Email=${encodeURIComponent(email)}&Password=${encodeURIComponent(password)}&ConfirmPassword=${encodeURIComponent(confirmPassword)}`;
+
+      fetch('http://localhost:3000/register-form', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: formData,
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
+            alert('✅ 注册成功！');
+            messageDiv.style.color = 'green';
+            messageDiv.innerText = data.message;
+            setTimeout(() => {
+              window.location.href = 'mypage.html';
+            }, 3000);
+          } else {
+             alert('❌ 注册失败：' + data.message);
+            messageDiv.style.color = 'red';
+            messageDiv.innerText = data.message;
+          }
+        })
+        .catch(() => {
+          alert('❌ 网络错误，请稍后重试');
+          messageDiv.style.color = 'red';
+          messageDiv.innerText = '网络错误，请稍后重试';
+        });
+    });
+  </script>
+  <span class="js-cursor-container"></span>
+  <script src="mouse.js"></script>
+</body>
+</html>

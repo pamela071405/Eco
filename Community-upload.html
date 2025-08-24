@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="All.css">
+    <link rel="stylesheet" href="Community-upload.css">
+    <title>Community-upload</title>
+</head>
+<body>
+    <section class="header-top">
+        <div class="title btn-text">TITLE</div>
+        <div class="events btn-text">EVENTS</div>
+        <a class="mine btn-text" href="Community-mine-empty.html"><div class="mine btn-text">MINE</div></a>
+    </section>
+    
+    <div class="content">
+        <!-- 活动section -->
+            <section class="upload">
+                <h1 id="upload_new_activity">Upload New Activity Here!</h1>
+                <!-- 活动资料 -->
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <!-- 活动标题 -->
+                    <div class="form-row">
+                        <label class="label_text">Title of the activity:</label>
+                        <input type="text" id="upload_title" name="activityTitle" placeholder="Enter the name" required>
+                    </div>
+                    
+                    <!-- 活動時間類型 -->
+                    <div class="activityType">
+                        <label class="label_text">Duration:</label>
+                        <select id="activityType" name="activityType" required>
+                            <option value="single">One Day</option>
+                            <option value="range">A period of time</option>
+                        </select>
+                    </div>
+                
+                    <!-- 單日活動輸入 -->
+                    <div class="form-row" id="single-day-wrapper">
+                        <label class="label_text" for="activityDate">Date:</label>
+                        <input type="date" id="activityDate" name="activityDate">
+                    </div>
+                    
+                    <!-- 多日活動輸入 -->
+                    <div id="range-day-wrapper" style="display:none;">
+                        <div class="form-row">
+                            <label class="label_text" for="startDate">Start Date:</label>
+                            <input type="date" id="startDate" name="startDate">
+                        </div>
+                        <div class="form-row">
+                            <label class="label_text" for="endDate">End Date:</label>
+                            <input type="date" id="endDate" name="endDate">
+                        </div>
+                    </div>
+
+                    <!-- 活动地点 -->
+                    <div class="form-row">
+                        <label class="label_text">Location of the activity:</label>
+                        <input type="text" id="upload_location" name="activityLocation" placeholder="Enter the location" required>
+                    </div>
+                    
+                    <!-- 活动人数 -->
+                    <div class="form-row">
+                        <label class="label_text">Quota of the activity:</label>
+                        <input type="text" id="upload_quota" name="activityQuota" placeholder="Enter the quota" required>
+                    </div>
+                    
+                    <!-- 活动海报 -->
+                    <div class="form-row">
+                        <label class="label_text">Poster:</label>
+                        <label for="poster" class="btn-text" id="poster_text">Choose Poster</label>
+                        <input type="file" id="poster" name="poster" accept="image/*" required>
+                    </div>
+                </form>
+                
+                <!-- 提交按钮 -->
+                <button class="btn_text" id="btn_submit" type="button">Submit</button>
+            </section>
+            
+            <!-- 补充部分 -->
+            <section class="text-area">
+                <textarea id="upload_description" name="info" placeholder="Anything to add...?"></textarea>
+            </section>
+    </div>
+   
+    <section class="header-bottom">
+        <a class="all btn-text" href="Community-main.html"><div class="all btn-text">ALL</div></a>
+        <div class="finished btn-text">FINISHED</div>
+        <div class="continuing btn-text">CONTINUING</div>
+    </section>
+
+    <!-- 返回按钮 -->
+    <footer>
+        <a href="Community-main.html"><img id="return" src="images/returnBtn.png" alt="returnBtn"></a>
+    </footer>
+
+    <!-- 导入js -->
+    <span class="js-cursor-container"></span>
+    <script src="mouse.js"></script>
+    <script src="scripts/Community-upload.js"></script>
+    
+</body>
+</html>

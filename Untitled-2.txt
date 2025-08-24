@@ -1,0 +1,185 @@
+link css:
+<link rel="stylesheet" href="">
+<header><nav></nav></header>
+<main>
+    <section></section>
+    <section></section>
+</main>
+<footer></footer>
+
+border:边框  border:粗细 颜色 线条样式（solid dashed dotted）
+padding：内容与边框的距离
+margin：外边距 不同网页元素之间的距离
+
+全部css：
+*{
+
+}
+
+a标签文字底线消除： {text-decoration:none;}
+
+hover:
+header a:hover{}   
+
+vw
+
+转为行内元素： {display:inline;}
+display的flex： 相对父元素自动排列 flex-direction,align-items(水平),justify-content(垂直对齐)
+
+position:relative() absolute
+导览列置中：header nav的ul line-height=header高度
+
+分组cla ss
+
+图片size: auto contain cover
+
+背景色：#EEEFD7
+浅绿:#ACD59F;
+深绿：#1D5130;
+
+------js-------
+模板字符串 `` 用的时候直接`小白今年${age}岁` 这样还可以直接换行不用\n
+在js 判斷值相等是=== 不相等是!==
+
+函數:
+function 函數名(參數){}
+呼叫函數： 直接 函數名(參數1,參數2=預設值,...);//預設值：傳參如果沒有手動傳的話，默認是預設值
+//如果不寫return會默認 return undefined1
+
+對象Object(結構體)：
+直接{
+    屬性1,
+    屬性2 = 賦值
+};
+訪問成員 對象.屬性 or 對象["要訪問的屬性"]
+-如果賦值了對象本來沒有的屬性，就會自動加進去
+  e.x: 
+let product = {name:"aa", price:200};
+console.log(product.name)
+-刪屬性 delete 對象.要刪的屬性;
+-屬性也可以是函數： 屬性: function 函數名(參數){}
+調用： 對象.函數名(參數)
+
+localStorage：存儲數據到瀏覽器 使得每次刷新不會重置變量
+localStorage.setItem("key",value0)//value最後會被轉爲字符串來存
+//在f12 application localStorage查看
+還有getItem("key")/ removeItem("key")/
+
+JSON：因爲localStorage只能以string存，存不了object
+可以用JSON
+JSON的屬性和字串需要用""quote起來，然後屬性對應的值不能是函數
+e.x: {
+    "name":"Pamela"
+}
+-把object轉爲json格式：JSON.stringnify(Object)//回傳的是字符串格式
+-JSON to JavaScript物件 JSON.parse(stringify后的字符串)
+-存物件 const jsonCart = JSON.stringify(cart); localStorage.setItem("cart",jsonCart);
+-取物件 let cart1 = localStorage.getItem("cart");cart1 = JSON.parse();
+
+falsy & truthy value
+-falsy: "" 0 NaN(Not a number) undefined null
+
+Object
+-簡寫法
+const name = "Tom";
+const age = 25;
+const people{
+    name,
+    age
+}//這個寫法等價people有兩個屬性（變量） 并且其值為小白和25
+
+const{name, age} = people;//這樣寫就是找到people的name 和age屬性並把這兩個屬性的值賦給name age兩個變量
+
+DOM（Document Object Model)幫助我們與網頁做鏈接
+-幫助我們去取得/修改 網頁上的内容
+-document.body // 類型是object 會顯示出該html下的body標簽的内容（代碼form）
+-document.body.innerHTML //類型是string 會顯示body標簽的代碼段 
+-.innerText:只取得文字部分
+-document.title //類型string 會顯示該html的title（同樣可以通過賦值改變title)
+E.x.:
+document.body.innerHTML=" <button>小白好帥</button>"//網頁body標簽下的内容直接改爲一個小白好帥的按鈕
+document.title = "小白好帥"//title改爲小白好帥
+
+querySelector方法
+-是document的一個方法
+-幫助我們取得網頁的元素
+E.x.: 
+<p>哈哈</p>
+const pElemnt = document.querySelector("p");//取得p標簽並賦值給pElement，打印出來會是代碼段 如果根據class選擇就要加. -->.js-p id加#
+pElemnt.innerHTML-->"哈哈"
+
+onclick="
+let btn_HTML = document.querySelector("button");
+if (btn_HTML.innerHTML === "訂閲")
+btn.innerHTML = 已訂閲;
+else 
+btn_innerHTML = 訂閲
+
+取得用戶輸入
+-.value//返回值是字串
+-字串轉數字： Number(String) 方法
+-轉字串 :String()方法
+
+計算保留小數點
+例如保留2位
+let a = 100/80;
+a = Math.round(a * 100) /100；
+
+array數組
+-各元素的類型不一定要一樣（可以是物件數字字符串array...）
+-[element1, element2,...]
+-訪問元素：arrayName[order]
+-array.length
+-array.push(要新增的元素):新增元素
+-array.splice(a,b)//從第a個位置開始的b個元素，全部切割掉
+-複製陣列 array.slice()-->b = a.slice();
+
+新增商品并顯示所有商品名稱（更新代碼增加<p>段，一個名稱一個p標簽）
+-用querySelector + .value 獲得輸入
+-push到陣列
+-製作所有p標簽段：有for循環遍歷陣列， 用一個html字符串保存所有加總值of `<p>${array[i]}</p>`-->html+=`<p>${array[i]}</p>`
+-最後document.querySelector('div').innerHTML = html;
+
+<!-- Activity grid -->
+         <!--Card1
+            <div class="activity-card">
+                <div class="status-badge">Continuing</div>
+                <div class="activity-content">
+                    <div class="activity-poster"></div>
+                </div>
+                <div class="activity-info">
+                    <h3>Event Title</h3>
+                    <p class="activity-quota">Quota: 100</p>
+                    <p class="activity-date">2025.01.19 - 2025.01.19</p>
+                    <label for="btn-More" class="btn-text btn-More">More</label>
+                    <button id="btn-More">Button</button>
+                </div>
+            </div>
+             Card1 
+            <div class="activity-card">
+                <div class="status-badge">Continuing</div>
+                <div class="activity-content">
+                    <div class="activity-poster"></div>
+                </div>
+                <div class="activity-info">
+                    <h3>Event Title</h3>
+                    <p class="activity-quota">Quota: 100</p>
+                    <p class="activity-date">2025.01.19 - 2025.01.19</p>
+                    <label for="btn-More" class="btn-text btn-More">More</label>
+                    <button id="btn-More">Button</button>
+                </div>
+            </div>
+            Card1
+            <div class="activity-card">
+                <div class="status-badge">Continuing</div>
+                <div class="activity-content">
+                    <div class="activity-poster"></div>
+                </div>
+                <div class="activity-info">
+                    <h3>Event Title</h3>
+                    <p class="activity-quota">Quota: 100</p>
+                    <p class="activity-date">2025.01.19 - 2025.01.19</p>
+                    <label for="btn-More" class="btn-text btn-More">More</label>
+                    <button id="btn-More">Button</button>
+                </div>
+            </div>-->

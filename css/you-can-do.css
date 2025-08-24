@@ -1,0 +1,100 @@
+body {
+    background-image: url('../images/you-can-do/you-can-do .png');
+    background-size: cover; 
+    background-position: center center; 
+    background-attachment: fixed; 
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh; /* 使背景图占满整个屏幕 */
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+  }
+  
+  .container {
+    position: relative;
+    text-align: center;
+    z-index: 2; /* 确保文字出现在图片上方 */
+  }
+  
+  .point {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 20px;
+    color: #8ABCD1;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;  /* 确保文本在图片上方 */
+  }
+  
+  .side-image-container {
+    position: fixed; /* 图片相对屏幕固定定位 */
+    top: 0;
+    left: 0;
+    width: 100vw; /* 宽度占满整个屏幕 */
+    height: 100vh; /* 高度占满整个屏幕 */
+    overflow: hidden;
+    pointer-events: none; /* 防止影响鼠标操作 */
+  }
+  
+  .side-image {
+    position: absolute;
+    top: 0;
+    width: 50vw; /* 图片宽度占屏幕的一半 */
+    height: 100vh; /* 图片高度占满整个屏幕 */
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s, transform 0.5s;
+    pointer-events: none;
+  }
+  
+  .side-image1 {
+    left: -50vw; /* 初始位置：从屏幕左侧滑出 */
+  }
+  
+  .side-image2 {
+    right: -50vw; /* 初始位置：从屏幕右侧滑出 */
+  }
+  
+  .side-image3 {
+    left: -50vw; /* 初始位置：从屏幕左侧滑出 */
+  }
+  
+  .side-image4 {
+    right: -50vw; /* 初始位置：从屏幕右侧滑出 */
+  }
+  
+  .side-image5 {
+    left: -50vw; /* 初始位置：从屏幕左侧滑出 */
+  }
+  
+  .point1:hover ~ .side-image-container .side-image1,
+  .point2:hover ~ .side-image-container .side-image2,
+  .point3:hover ~ .side-image-container .side-image3,
+  .point4:hover ~ .side-image-container .side-image4,
+  .point5:hover ~ .side-image-container .side-image5 {
+    opacity: 1;
+    transform: translateX(0); /* 滑动到目标位置 */
+  }
+  
+  .point1:hover ~ .side-image-container .side-image1 {
+    left: 0; /* 从左边滑入屏幕的左半部分 */
+  }
+  
+  .point2:hover ~ .side-image-container .side-image2 {
+    right: 0; /* 从右边滑入屏幕的右半部分 */
+  }
+  
+  .point3:hover ~ .side-image-container .side-image3 {
+    left: 0; /* 从左边滑入屏幕的左半部分 */
+  }
+  
+  .point4:hover ~ .side-image-container .side-image4 {
+    right: 0; /* 从右边滑入屏幕的右半部分 */
+  }
+  
+  .point5:hover ~ .side-image-container .side-image5 {
+    left: 0; /* 从左边滑入屏幕的左半部分 */
+  }
+  

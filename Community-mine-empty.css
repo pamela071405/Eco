@@ -1,0 +1,59 @@
+.header-top{
+    position: fixed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100vw;
+    height: 10vh;;
+    background-color:#ACD59F;
+    font-size: 8vh;
+    color:#1D5130;
+    font-family: GhostWalkerFree-3;
+}
+.title,.all{
+    margin-left:3vw ;
+}
+.mine,.continuing{
+    margin-right:3vw;
+}
+
+
+.title, .events, .mine, .all, .finished,.continuing{
+    font-family: inherit; /* 确保继承父元素的字体 */
+    font-size: inherit; /* 确保继承父元素的字体大小 */
+}
+
+.empty-reminder{
+    position: absolute;
+    top:10vh;
+    height:80vh;
+    width:100vw;
+    background-color:#EEEFD7;
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    
+    font-size: 10vh;
+}
+
+.header-bottom{
+    position: fixed;
+    display: flex;
+    bottom:0vh;
+    left:0;
+    justify-content: space-between;
+    align-items: center;
+    width: 100vw;
+    height: 10vh;;
+    background-color:#ACD59F;
+    font-size: 8vh;
+    color:#1D5130;
+    font-family: GhostWalkerFree-3;
+}
+
+
+
+
+
+
+

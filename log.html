@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>登录</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/log.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Edu+QLD+Beginner:wght@400..700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <section class="log">
+    <div class="information">
+      <form id="loginForm" method="POST">
+        <label for="Username">Username:</label>
+        <input type="text" id="Username" name="Username" required /><br /><br />
+
+        <label for="Email">Email:</label>
+        <input type="email" id="Email" name="Email" required /><br /><br />
+
+        <label for="Password">Password:</label>
+        <input type="password" id="Password" name="Password" required /><br /><br />
+
+        <button type="submit" class="signup">Log in</button>
+      </form>
+      <div id="message" style="font-size:18px; text-align:center;"></div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const messageDiv = document.getElementById('message');
+      messageDiv.innerText = '';
+
+      const username = document.getElementById('Username').value.trim();
+      const email = document.getElementById('Email').value.trim();
+      const password = document.getElementById('Password').value;
+
+      if (!username || !email || !password) {
+        messageDiv.style.color = 'red';
+        messageDiv.innerText = '请填写所有字段';
+        return;
+      }
+
+      const formData = `Username=${encodeURIComponent(username)}&Email=${encodeURIComponent(email)}&Password=${encodeURIComponent(password)}`;
+
+      fetch('/log-form', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: formData,
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
+            messageDiv.style.color = 'green';
+            messageDiv.innerText = data.message;
+            setTimeout(() => {
+              window.location.href = 'mypage.html';
+            }, 3000);
+          } else {
+            messageDiv.style.color = 'red';
+            messageDiv.innerText = data.message;
+          }
+        })
+        .catch(() => {
+          messageDiv.style.color = 'red';
+          messageDiv.innerText = '网络错误，请稍后重试';
+        });
+    });
+  </script>
+  <span class="js-cursor-container"></span>
+  <script src="mouse.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+@font-face{
+    font-family:'The_Brown_Fox';
+    src: url(fonts/The_Brown_Fox.ttf);
+}
+@font-face {
+    font-family: 'Alexs_Writing';
+    src: url(fonts/Alexs_Writing.ttf);
+}
+@font-face {
+    font-family: 'GhostWalkerFree-3';
+    src: url(fonts/GhostWalkerFree-3.ttf);
+}
+@font-face {
+    font-family: '清松手寫體1';
+    src: url(fonts/清松手寫體1.ttf);
+}
+*{
+    margin: 0;
+    padding: 0;
+    background-color:transparent;
+    font-family:Alexs_Writing;
+    font-weight: 600;
+    color:#287042;
+}
+
+
+body{
+    background-color:#EEEFD7;
+}
+
+.btn-text{
+    transition: color 0.3s ease-in-out;
+}
+.btn-text:hover{
+    color:#754E1A;
+    cursor: pointer;
+}
+
+#return{
+    height: 10vh;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background-color: transparent;
+    z-index: 1;
+}

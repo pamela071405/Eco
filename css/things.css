@@ -1,0 +1,61 @@
+body{
+    background-image: url('/images/things/things\ background.png');
+    background-size: cover;  /* 使背景图片覆盖整个屏幕 */
+    background-position: center center;  /* 设置背景图片的位置居中 */
+    background-attachment: fixed;  /* 设置背景固定，不随页面滚动 */
+    display: flex;  /* 使用flex布局 */
+    justify-content: center;  /* 水平居中 */
+    align-items: center;  /* 垂直居中 */
+    margin: 0;
+    padding: 0;
+}
+.earth-burning {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;  /* 让容器占满屏幕高度 */
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+}
+
+/* 给图片加上过渡和动画效果 */
+.earth-burning img {
+    width: 200px;  /* 你可以调整大小 */
+    height: auto;
+    animation: scaleUp 2s infinite alternate;
+}
+
+/* 动画：图片的缩放效果 */
+@keyframes scaleUp {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.1);
+    }
+}
+
+/* 设置文本的样式 */
+.tip {
+    margin-top: 20px;
+    font-size: 24px;
+    color: #287042;  /* 设置字体颜色，可以替换成你喜欢的颜色 */
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* 动画：文本的淡入效果 */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* 给链接添加一些样式 */
+.link {
+    text-decoration: none;  /* 去掉默认下划线 */
+    cursor: pointer;  /* 鼠标悬浮时显示为点击的样式 */
+}

@@ -1,0 +1,78 @@
+body {
+    background-image: url('../images/register/My_page-log_in_already.png');
+    background-size: cover;  /* 使背景图片覆盖整个屏幕 */
+    background-position: center center;  /* 设置背景图片的位置居中 */
+    background-attachment: fixed;  /* 设置背景固定，不随页面滚动 */
+    font-family: "Edu QLD Beginner", sans-serif;
+    display: flex;  /* 使用flex布局 */
+    justify-content: center;  /* 水平居中 */
+    align-items: center;  /* 垂直居中 */
+    margin: 0;
+    padding: 0;
+}
+.information {
+    position: fixed;  /* 固定定位 */
+    top: 230px;  /* 你可以根据需求调整此值，来决定表单在屏幕上的垂直位置 */
+    left: 38vw;  /* 水平居中 */
+    transform: translateX(-50%);  /* 确保表单在水平位置上居中 */
+    padding: 20px;
+   
+}
+
+/* 修改label的字体颜色 */
+.information label {
+    color: #4FA772;  /* 设置标签字体颜色为绿色 */
+    font-size: 20px;
+}
+
+/* 修改输入框的样式 */
+.information input {
+    width: 100%;  /* 输入框占满整行 */
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+/* 输入框获得焦点时改变边框颜色 */
+.information input:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+/* 设置按钮样式 */
+.information button {
+    display: block;  /* 按钮居中 */
+    width: 50%;  /* 按钮宽度 */
+    margin: 20px auto 0;  /* 在表单底部居中 */
+    padding: 10px;
+    background-color: #ACD59F;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* 鼠标悬停时按钮的效果 */
+.information button:hover {
+    background-color: #287042;
+} 
+
+.have_account{
+    font-family: "Edu QLD Beginner", sans-serif;
+    position: absolute;
+    bottom:20vh;
+    left:60vw;
+}
+
+.login{
+    background-color: #ACD59F;
+    font-family: "Edu QLD Beginner", sans-serif;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+}

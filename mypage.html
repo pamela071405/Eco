@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的页面</title>
+    <!-- 链接cs -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/mypage.css">
+
+    <!--链接字体-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+QLD+Beginner:wght@400..700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="container">
+        
+        <!-- 左边用户信息展板 -->
+        <div class="information-card">
+            <div class=" 头像和昵称">
+            <img src = "images/mypage/头像.png" alt="" class="头像"/>
+            <h2>a new person</h2>
+            <p class="content">wish a green earth</p>
+            </div>
+
+            <div class="给他点亮星星">
+            <h2>give me a star</h2>
+            <img src = "images/main/星力值星星.png" alt="Star" class="星星" id="star"/>
+            </div>
+        </div>
+
+        <!-- 右边详细信息 -->
+        <div class="user-presatation-page">
+            <div class="top-part">
+                <h2 id="about-me">About me</h2>
+                <h2 id="user-content"> your presatation</h2>
+                <textarea id="user-input" placeholder="Write your presentation here..."></textarea>
+            </div>
+            <div class="分割线"></div>
+            <div class="bottom-part">
+                <div class="bottom-left">
+                    <form action="/submit-form" method="POST">
+                        <!-- 表单标题 -->
+                        <h2>Basic Information:</h2>
+                        
+                        <!-- 姓名输入框 -->
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required> <!-- 这里的 required 表示用户必须填写 -->
+                        <br><br>
+                        
+                        <!-- 性别输入框 -->
+                        <label for="gender">Gender:</label>
+                        <input type="text" id="gender" name="gender" required>
+                        <br><br>
+                        
+                        <!-- 联系方式输入框 -->
+                        <label for="contact">Contact way:</label>
+                        <input type="text" id="contact" name="contact" required>
+                        <br><br>
+                        
+                        <!-- 技能输入框 -->
+                        <label for="skill">Skill:</label>
+                        <input type="text" id="skill" name="skill" required>
+                        <br><br>
+                        
+                        <!-- 教育经历输入框（多行文本区域） -->
+                        <label for="education">Educational experiences:</label>
+                        <textarea id="education" name="education" rows="4" cols="50" required></textarea>
+                        <br><br>
+                        
+                        <!-- 提交按钮 -->
+                        <button type="submit">Submit</button>
+                    </form>
+                </div>
+                <div class="bottom-right">
+                    <h2>My photo gallery</h2>
+                    <img src ="images/mypage/照片墙.png" class="虚设图">
+                
+                </div>
+            </div>
+        </div>
+        
+        <!-- 侧边导航栏 -->
+        <div class="navigation">
+            <div class="navigation-btn" id="email-btn">
+                <img src="images/mypage/邮箱.png" alt="Email">
+            </div>
+            <div class="navigation-btn" id="log-btn">
+                <img src="images/mypage/星力值日志.png" alt="Log">
+            </div>
+        </div>
+        
+    </div>
+     <!-- 返回按钮
+        <a href="index.html" id="return-btn">
+        <img src="../images/main/returnBtn.png" alt="返回主页面">
+        </a> -->
+   
+</body>
+<!-- 链接别人点赞星星的动画 -->
+<script>
+// 获取星星元素
+const star = document.getElementById('star');
+
+// 添加点击事件监听
+star.addEventListener('click', function() {
+    // 在点击时添加 'clicked' 类，触发动画
+    star.classList.add('clicked');
+
+    // 动画结束后移除 'clicked' 类，以便再次触发动画
+    star.addEventListener('animationend', function() {
+        star.classList.remove('clicked');
+    });
+});
+
+</script>
+<!-- 表单动画 -->
+<script>
+    // 给表单添加事件监听，当表单提交时触发
+document.querySelector("form").addEventListener("submit", function(event) {
+    // 获取表单中每个输入框的值
+    const name = document.getElementById("name").value;
+    const gender = document.getElementById("gender").value;
+    const contact = document.getElementById("contact").value;
+    const skill = document.getElementById("skill").value;
+    const education = document.getElementById("education").value;
+
+    // 简单的表单验证：检查是否有任何字段为空
+    if (!name || !gender || !contact || !skill || !education) {
+        alert("Please fill out all fields."); // 如果某个字段为空，提醒用户填写完整
+        event.preventDefault(); // 阻止表单提交
+    } else {
+        alert("Form submitted successfully!"); // 如果所有字段都填写了，弹出提交成功的提示
+    }
+});
+
+</script>
+<span class="js-cursor-container"></span>
+<script src="mouse.js"></script>
+
+</html>

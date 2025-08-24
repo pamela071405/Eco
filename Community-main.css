@@ -1,0 +1,180 @@
+
+.header-top{
+    position: absolute ;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100vw;
+    height: 10vh;;
+    background-color:#ACD59F;
+    font-size: 8vh;
+    color:#1D5130;
+    font-family:GhostWalkerFree-3;
+}
+
+.title{
+    font-family: inherit;
+    text-decoration: none;
+}
+
+.btn-text{
+    font-family: inherit;
+    font-size: inherit;
+} 
+
+.pic-part{
+    position: absolute;
+    top:10vh;
+    width: 100vw;
+    height:30vh;
+    background-color: #1D5130;
+    background-image: url('images/picture.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.search-bar{
+    position: absolute;
+    top: 40vh;
+    width: 100vw;
+    height: 5vh;
+    padding:10px;
+    background-color: #ACD59F;
+    
+    display: flex;               /* 使用 flexbox 布局 */
+    justify-content: center;     /* 水平居中 */
+    align-items:center ;         /* 垂直居中 */
+}
+#searchBox{
+    height: inherit;
+    width: 80%;
+    font-size:140% ;
+    margin-right: 10px;
+}
+
+.activity-grid {
+    position: absolute;
+    top: 50vh;
+    width: 100vw;
+    min-height: 50vh;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 单个卡片 */
+.activity-card {
+    background-color: #ACD59F;
+    width: 300px;
+    min-height: 220px; /* 建議：用 min-height 代替固定 height */
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+
+    border-radius: 15px; /* 美觀建議 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 輕微陰影 */
+}
+
+
+/* 角标 */
+.status-badge {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    background-color: #CFE7F2;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: inherit;
+    z-index: 1;
+}
+/* 海报图片区 */
+.activity-content{
+    height:50%;
+    width:100%;
+}
+.activity-poster{
+    position: absolute;
+    border: #eeefd7 solid;
+    background-color: #eeefd7;
+    background-size: cover;
+    background-position: center;
+    width:90%; /*of.activity-content  让图片比 .activity-card 小一点 */
+    height:60%;
+
+    left: 50%;
+    transform: translateX(-50%); /* 水平居中 */
+    top:15%;
+    border-radius: 8px; /* 让图片边角更圆滑 */
+}
+/* 隱藏按鈕，用label */
+#btn-More{
+    display: none;
+}
+
+/* info区 */
+.activity-info{
+    z-index: 1;
+    font-size:15px ;
+}
+/* 标题Event title */
+.activity-info h3 {
+    /* 文字样式 */
+    font-weight: bold;
+    font-size: 30px;
+    /* 四个方向的阴影，用来模拟边框 */
+    text-shadow: 
+        -1px -1px 0 #eeefd7,  
+         1px -1px 0 #eeefd7,  
+        -1px  1px 0 #eeefd7,  
+         1px  1px 0 #eeefd7; 
+    /* 文字位置 */
+    position: absolute;
+    bottom: 5%;
+    left:5%;
+    
+}
+
+/* 日期 */
+.activity-date {
+    color:  #1D5130;
+    /* 位置 */
+    position: absolute;
+    right:6%;
+    bottom:15%;
+}
+
+/* 限额 */
+.activity-quota{
+    /* 位置 */
+    position: absolute;
+    bottom:1%;
+    left:5%;
+}
+/* "More" 按钮 */
+.btn-More {
+    background-color: #F8F5E4;
+    border: none;
+    padding: 2px 15px;
+    border-radius: 15px;
+    cursor: pointer;
+
+    /* 位置 */
+    position: absolute;
+    bottom: 2.5px;
+    right:2px;
+}
+
+.no-activity {
+    font-size: 18px;
+    color: gray;
+    text-align: center;
+    margin-top: 20px;
+}

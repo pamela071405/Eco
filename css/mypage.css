@@ -1,0 +1,225 @@
+body {
+    background-image: url('../images/mypage/mypage_background.png');
+    background-size: cover;  /* 使背景图片覆盖整个屏幕 */
+    background-position: center center;  /* 设置背景图片的位置居中 */
+    background-attachment: fixed;  /* 设置背景固定，不随页面滚动 */
+    margin: 0;
+    padding: 0;
+}
+
+
+.container{
+    position: absolute;
+    left:20vw;
+}
+.information-card {
+    width: 200px; /* 设置卡片宽度 */
+    height: auto; /* 高度根据内容自动调整 */
+    background-image: url('../images/mypage/简略展板.png'); /* 设置背景图片 */
+    background-size: cover; /* 背景图片覆盖整个卡片 */
+    background-position: center center; /* 背景居中 */
+    padding: 20px; /* 内边距，保持内容与边框之间的距离 */
+    border-radius: 15px; /* 边角圆滑 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 添加阴影效果 */
+    position: relative; /* 使用绝对定位 */
+    top: 150px; /* 垂直偏移量，您可以修改 */
+    left: 30px; /* 水平偏移量，您可以修改 */
+}
+
+.头像和昵称 {
+    text-align: center;
+}
+
+.头像 {
+    width: 150px; /* 头像宽度 */
+    height: 150px; /* 头像高度 */
+    border-radius: 50%; /* 使头像圆形 */
+}
+
+.给他点亮星星 {
+    display: flex; /* 使用flexbox布局 */
+    align-items: center; /* 垂直居中对齐内容 */
+    margin-top: 20px;
+    
+}
+.给他点亮星星 h2 {
+    margin-right: 10px; /* 调整文本和星星之间的距离 */
+}
+
+/* 星星的基本样式 */
+.星星 {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out; /* 过渡效果 */
+}
+
+/* 动画效果：点击时变大并发光 */
+@keyframes starAnimation {
+    0% {
+        transform: scale(1); /* 初始大小 */
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.2); /* 放大 */
+        filter: brightness(1.5); /* 提高亮度 */
+    }
+    100% {
+        transform: scale(1); /* 还原到原始大小 */
+        filter: brightness(1);
+    }
+}
+
+/* 激活动画时的效果 */
+.星星.clicked {
+    animation: starAnimation 0.5s ease-in-out; /* 启动动画 */
+}
+
+
+
+
+
+/* 设置展示页面背景 */
+.user-presatation-page {
+    background-image: url('../images/mypage/中间框图.png'); /* 请替换为你实际的背景图片路径 */
+    background-size: auto; /* 背景图片保持原始尺寸 */
+    background-position: center center; /* 背景图片居中显示 */
+    background-attachment: fixed; /* 背景固定 */
+    min-height: 100vh; /* 页面最小高度等于视口高度 */
+    padding: 20px; /* 内边距，避免内容紧贴边缘 */
+    position:absolute; /* 改为相对定位 */
+    top: 100px; /* 页面顶部距离100px */
+    left: 290px; /* 页面左侧距离50px */
+    flex-direction: column; /* 垂直排列子元素 */
+    
+}
+/* 顶部部分 */
+.top-part {
+    flex: 1; /* 占据父容器的剩余空间 */
+    display: flex;
+    flex-direction: column; /* 垂直排列 */
+    justify-content: space-between; /* 垂直方向上分布 */
+    align-items: center; /* 水平方向上居中 */
+    padding-bottom: 20px; /* 顶部部分与分割线之间的间距 */
+}
+/* 设置left aligned for About me */
+#about-me {
+    align-self: flex-start; /* 让 About me 向左对齐 */
+}
+
+/* 设置centered for your presentation */
+#user-content {
+    text-align: center; /* 确保文本在中间 */
+}
+
+/* 样式设置用户输入的文本框 */
+#user-input {
+    width: 80%; /* 宽度为80% */
+    height: 200px; /* 高度可调 */
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* 分割线部分 */
+.分割线 {
+    background-image: url('../images/mypage/分割线.png'); /* 请替换为你实际的背景图片路径 */
+    background-size: auto; /* 背景图片保持原始尺寸 */
+}
+
+/* 底部部分 */
+.bottom-part {
+    display: flex; /* 设置为水平排列 */
+    flex: 1; /* 占据父容器的剩余空间 */
+    padding-top: 20px; /* 底部部分与分割线之间的间距 */
+}
+
+/* 左侧部分 */
+.bottom-left {
+    flex: 1; /* 占据剩余空间的一半 */
+    
+}
+
+/* 右侧部分 */
+.bottom-right {
+    flex: 1; /* 占据剩余空间的一半 */
+   
+}
+
+
+/* 设置用户简介卡片 */
+form {
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.7); /* 半透明背景，让表单区域更突出 */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* 提交按钮样式 */
+button[type="submit"] {
+    background-color: #4FA772;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #287042;
+}
+
+
+
+
+
+
+/* 为导航条设置背景图片，并使用固定定位 */
+.navigation {
+    position: relative; /* 固定位置 */
+    top: 0; /* 距离顶部的距离，可根据需要调整 */
+    left: 1180px; /* 距离左侧的距离，可根据需要调整 */
+    width: 100px; /* 设置导航条的宽度 */
+    background-image: url('../images/mypage/mypage_navigate.png'); /* 设置背景图 */
+    background-size: cover; /* 背景图覆盖整个导航条 */
+    background-position: center center; /* 背景图居中 */
+    padding: 10px;
+    border-radius: 10px; /* 圆角效果 */
+    display: flex;
+    flex-direction: column; /* 垂直排列按钮 */
+    align-items: center; /* 水平居中对齐 */
+    justify-content: space-around; /* 按钮间均匀分布 */
+    height: 300px; /* 导航条的高度 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* 添加阴影效果 */
+}
+
+/* 设置每个按钮的样式 */
+.navigation-btn {
+    width: 60px; /* 按钮的宽度 */
+    height: 60px; /* 按钮的高度 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    transition: transform 0.3s ease, opacity 0.3s ease; /* 动画效果 */
+}
+
+.navigation-btn img {
+    width: 100%; /* 图片填满按钮 */
+    height: 100%;
+    border-radius: 5px; /* 图片圆角 */
+}
+
+/* 按钮的点击动画效果 */
+.navigation-btn:hover {
+    transform: scale(1.1); /* 鼠标悬停时放大 */
+    opacity: 0.8; /* 悬停时改变透明度 */
+}
+
+/* 按钮的点击效果 */
+.navigation-btn:active {
+    transform: scale(0.9); /* 点击时缩小 */
+}
+

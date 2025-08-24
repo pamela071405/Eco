@@ -1,0 +1,138 @@
+/* 设置背景图铺满页面 */
+body {
+    background-image: url('../images/tree/stage3_1.png');
+    background-size: cover;
+    background-color: #03003d;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+/* 设置 body 和 html 都是 100% 高度 */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+header{
+    padding: 20px 0;
+}
+.nav ul {
+    list-style: none;  /* 去除默认的列表样式 */
+    padding: 0;
+    text-align: center;  /* 居中对齐 */
+    margin: 0;
+}
+
+.nav li {
+    display: inline-block;  /* 将列表项设置为水平排列 */
+    margin-right: 30px;  /* 每个链接之间的间距 */
+}
+
+.nav li a {
+    text-decoration: none;  /* 去除下划线 */
+    color: var(--青绿);  /* 设置链接颜色 */
+    font-size: 35px;  /* 设置字体大小 */
+    font-weight: bold;  /* 加粗字体 */
+}
+
+/* 添加分隔符竖线 */
+.nav li:not(:last-child)::after {
+    content: '|';  /* 设置分隔符 */
+    margin-left: 20px;  /* 分隔符与文字之间的间距 */
+    color:var(--墨绿);  /* 设置分隔符颜色 */
+    font-size: 24px;  /* 设置分隔符的字体大小 */
+    font-weight: bold;  /* 设置分隔符的字体加粗 */
+}
+
+/* 为悬停状态添加样式 */
+.nav li a:hover {
+    color: var(--墨绿);  /* 设置悬停时的文字颜色 */
+}
+
+/* 定位和布局 */
+.star {
+    position: absolute;
+    top: 200px;
+    left: 1000px;
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 10px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.star-img {
+    width: 140px; /* 控制星星图的大小，可以根据需要调整 */
+    height: auto; /* 保持星星图的比例 */
+    margin-right: 10px; /* 星星和文字之间的间距 */
+}
+
+.start-num {
+    font-size: 40px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.light-tree {
+    width: 100%;
+    height: 100vh; /* 视口高度，刚好一屏 */
+    position: relative;
+    background-size:contain;
+    background-position: center;
+}
+
+.tree-stage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: 90vw;     /* 最大宽度是视口宽度的 90% */
+    max-height: 90vh;    /* 最大高度是视口高度的 90% */
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    z-index: 1;
+}
+
+
+
+.tree-0.active, .tree-1.active, .tree-2.active, .tree-3.active, .tree-4.active, .tree-5.active {
+    opacity: 1;
+    z-index: 10;
+}
+
+#background-fade-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* 确保在最底层 */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 1;
+    transition: opacity 0.8s ease-in-out;
+    pointer-events: none; /* 防止影响点击操作 */
+}
+
+#get-star-btn {
+    font-size: 16px;
+    padding: 6px 12px;
+    background-color: #6dbb7c;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#get-star-btn:hover {
+    background-color: #589c67;
+}

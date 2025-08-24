@@ -1,0 +1,28 @@
+:root {
+--米白: #EEEFD7;
+--春绿: #ACD59F;
+--青绿: #4FA772;
+--墨绿: #287042;
+--秋波蓝: #8ABCD1;
+--涧石蓝: #66A9C9;
+--深绿: #1D5130;
+}
+body {
+    font-family: "Edu QLD Beginner", sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+#return-btn {
+    position: fixed;
+    top: 650px;  /* 根据你需要调整 */
+    left: 1200px;  /* 你可以改为 right:20px 等 */
+    z-index: 9999;
+  }
+  
+  #return-btn img {
+    width: 150px; /* 可以根据按钮大小调整 */
+    height: auto;
+    cursor: pointer;
+  }
+  

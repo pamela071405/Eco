@@ -1,0 +1,123 @@
+
+.body{
+    display:flex;
+    background-color: #EEEFD7;
+}
+/* main左邊部分 */
+.left{
+    width:50vw;
+    z-index: 1;
+}
+
+#left-tree{
+    width:50vw;
+    height: 100vh;
+    overflow: hidden;
+
+}
+/* main右邊部分 */
+.right{
+    width:50vw;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left:3vw;
+    z-index: 1;
+
+}
+.Our-story , .About-us{
+    margin:5vh 0;
+    padding:0vw;
+    font-size: 10vw;
+    font-family:GhostWalkerFree-3;
+
+}
+
+.content{
+    height: 28.7vh;
+    overflow-y: auto;    
+    font-size: 5vh;
+}
+
+/* 遮罩层 */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5); /* 半透明黑色 */
+    opacity: 0;  /* 默认隐藏 */
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s; /* 透明度和可见性过渡 */
+    z-index: 2;
+    pointer-events: none; /* 防止遮罩层遮挡鼠标事件 */
+  }
+  
+
+
+  /* About us */
+.slide{
+    position: absolute;
+    top:0;
+    width: 50vw;
+    overflow: hidden;
+    height:100vh;
+    left: -50vw;
+    transition: left 0.3s ease-in-out;
+    background-color: #EEEFD7;
+    background-image: url(images/Story-aboutus-bg.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 20px;
+    z-index: 3;
+}
+
+.About-us:hover ~ .slide{
+    cursor: pointer;
+    left: 0;
+    cursor: pointer;
+}
+/* 鼠标不悬浮时，恢复到原始位置 */
+.About-us:not(:hover) ~ .slide {
+    left: -50vw; /* 滑动到屏幕外 */
+}
+  /* 鼠标悬浮时，显示遮罩层 */
+  .About-us:hover ~ .overlay{
+    opacity: 1; /* 使遮罩层变为可见 */
+    visibility: visible;
+  }
+/* 鼠标不悬浮时，隐藏遮罩层 */
+.About-us:not(:hover) ~ .overlay {
+    opacity: 0; /* 隐藏遮罩层 */
+    visibility: hidden; /* 不可见 */
+}
+
+.slide-about-us{
+    font-size: 30vh;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    background-color: transparent;
+    font-family: GhostWalkerFree-3;
+}
+
+.slide-content{
+    position: absolute;
+    left:1vw;
+    right:1vw;
+    margin-top: 5vh;
+    padding:2vh;
+    border-radius: 20px;
+    font-size: 5vh;
+    background-color:  #d3d4bb90;;
+}
+
+#return{
+    height: 10vh;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background-color: transparent;
+    z-index: 1;
+}
+
